@@ -17,7 +17,8 @@ As such, the Java half of the Engine serves more as an engine, like Source or Ch
 For example, let's say I wanted to make a revolver weapon.
 In a file, located in `scripts` directory, I would make a file called `Revolver.lua`.
 In the `Revolver.lua` file, I would write the following:
-```var ammo = 6;
+```
+var ammo = 6;
 var maxAmmo = 6;
 
 event attack()
@@ -29,5 +30,6 @@ event attack()
 		UI:message('Clik!')
 		UI:speak(user, 'Huh? I\'m need more bullet')
 	end
-!Event```
+!Event
+```
 To explain this code, I would need some time. But not a ton of time.
