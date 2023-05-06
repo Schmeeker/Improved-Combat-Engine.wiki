@@ -32,4 +32,16 @@ event attack()
 	end
 !Event
 ```
-To explain this code, I would need some time. But not a ton of time.
+This code can be broken into two sections: Vars and Events.
+
+Those of you familiar with Lua may be clawing your eyes out trying to understand the syntax. Rest assured, it's a strange Lua/Java hybrid.
+
+The syntax is... Still in development.
+
+But, the syntax for now is simple...ish
+
+Define vars with this syntax:
+```
+var <varName> = <value>;
+```
+The 
