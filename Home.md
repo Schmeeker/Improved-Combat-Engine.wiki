@@ -39,7 +39,7 @@ Those of you familiar with Lua may be clawing your eyes out trying to understand
 The syntax is... Still in development.
 
 But, the syntax for now is simple...ish
-##Vars##
+## Vars
 Define vars with this syntax:
 ```
 var <varName> = <value>;
@@ -47,7 +47,7 @@ var <varName> = <value>;
 Vars can hold any simple Lua value, like numbers and strings.
 
 So, in the `Revolver.lua` example above, we define two vars, `ammo` and `maxAmmo`, which we'll use later.
-##Events##
+## Events
 Events are specific 'hooks' that are called by the engine. Custom code can be written and will be run automatically at certain times.
 
 In our `Revolver.lua` example, the only event we define is the `attack()` event.
