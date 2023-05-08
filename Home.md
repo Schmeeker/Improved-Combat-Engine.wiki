@@ -28,7 +28,7 @@ event attack()
 		UI:number('Ammo: %d', ammo)
 	else
 		UI:message('Clik!')
-		UI:speak(user, 'Huh? I\'m need more bullet')
+		UI:speak(user, 'Huh? It must be empty!')
 	end
 !Event
 ```
@@ -59,7 +59,40 @@ if ammo>0 then
 	UI:number('Ammo: %d', ammo)
 else
 	UI:message('Clik!')
-	UI:speak(user, 'Huh? I\'m need more bullet')
+	UI:speak(user, 'Huh? It must be empty!')
 end
 ```
-The body of the `attack()` event consists of a single if statement, checking if the `ammo` var we declared earlier is more than zero, or in other words, "does the revolver have ammo left?". If the revolver does have more than 0 ammo (1 or more), the script calls the `message()` method of the UI class. The UI class, as of this writing, contains various display methods for formatting information and displaying it to the console. **Note that the UI class and associated methods are _Java_ methods and classes and as such the translation of said methods from Lua -> Java & Java -> Lua can be _buggy_ and perform unexpectedly!**    
+The body of the `attack()` event consists of a single if statement, checking if the `ammo` var we declared earlier is more than zero, or in other words, "does the revolver have ammo left?". If the revolver does have more than 0 ammo (1 or more), the script calls the `message()` method of the UI class. The UI class, as of this writing, contains various display methods for formatting information and displaying it to the console. **Note that the UI class and associated methods are _Java_ methods and classes and as such the translation of said methods from Lua -> Java & Java -> Lua can be _buggy_ and perform unexpectedly!**
+
+In the `Revolver.lua` example, we call the public static `message()`, `number()`, and `speak()` methods of the UI class. These methods are (hopefully) self-explanatory in their use. 
+
+First, we call `UI:message('Bang!')`, which simply outputs the string `Bang!` to sysout. Next, we subtract one from our variable `ammo` and finally output the remaining ammo with the `number()` method.
+
+If the revolver is empty, or ammo is NOT greater than 0, then we output a `Clik!` sound, (that of a revolver hammer striking a spent bullet casing) and call the `speak()` method, which simply outputs the passed text formatted as dialogue from the passed Character.
+
+If we save this file and call the `attack()` event seven times, the following output occurs:
+```
+Bang!
+Ammo: 5
+-------
+Bang!
+Ammo: 4
+-------
+Bang!
+Ammo: 3
+-------
+Bang!
+Ammo: 2
+-------
+Bang!
+Ammo: 1
+-------
+Bang!
+Ammo: 0
+-------
+Clik!
+[Placeholder] "Huh? It must be empty!"
+-------
+```
+
+Now you may be scratching your head and asking
