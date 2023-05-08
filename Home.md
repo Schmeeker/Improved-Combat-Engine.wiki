@@ -70,7 +70,7 @@ First, we call `UI:message('Bang!')`, which simply outputs the string `Bang!` to
 
 If the revolver is empty, or ammo is NOT greater than 0, then we output a `Clik!` sound, (that of a revolver hammer striking a spent bullet casing) and call the `speak()` method, which simply outputs the passed text formatted as dialogue from the passed Character.
 
-If we save this file and call the `attack()` event seven times, the following output occurs: (dashes added for clarity)
+If we save and link this file and call the `attack()` event seven times, the following output occurs: (dashes added for clarity)
 ```
 Bang!
 Ammo: 5
@@ -99,3 +99,6 @@ Now you may be scratching your head and scrolling back up, wondering: "Wait, wha
 
 You are right in questioning, because the answer is **we _didn't_**.
 
+As of the time of this writing, the `event()` method of the Character class pushes a single variable to Lua, and the `event()` method of the Script class pushes another variable to Lua. The Character `event()` method calls the Script `event()` method, so in our example, the only Engine variables our `Revolver.lua` script has access to are `me`, which represents the Script itself, and `user`, which is passed by the Character and represents the Character calling the event. 
+
+TODO: I need to add some kind of variable requirement system where an event can require certain variables. Actually, I might make sure the event of an Item object requires a user and target. That makes sense, actually. I'll just add that then.
