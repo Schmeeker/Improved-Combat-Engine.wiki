@@ -70,7 +70,7 @@ First, we call `UI:message('Bang!')`, which simply outputs the string `Bang!` to
 
 If the revolver is empty, or ammo is NOT greater than 0, then we output a `Clik!` sound, (that of a revolver hammer striking a spent bullet casing) and call the `speak()` method, which simply outputs the passed text formatted as dialogue from the passed Character.
 
-If we save this file and call the `attack()` event seven times, the following output occurs:
+If we save this file and call the `attack()` event seven times, the following output occurs: (dashes added for clarity)
 ```
 Bang!
 Ammo: 5
@@ -95,4 +95,7 @@ Clik!
 -------
 ```
 
-Now you may be scratching your head and asking
+Now you may be scratching your head and scrolling back up, wondering: "Wait, what's this `user` variable here? When did we declare that?"
+
+You are right in questioning, because the answer is **we _didn't_**.
+
