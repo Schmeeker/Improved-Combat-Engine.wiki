@@ -63,3 +63,4 @@ else
 end
 ```
 The body of the `attack()` event consists of a single if statement, checking if the `ammo` var we declared earlier is more than zero, or in other words, "does the revolver have ammo left?". If the revolver does have more than 0 ammo (1 or more), the script calls the `message()` method of the UI class. The UI class, as of this writing, contains various display methods for formatting information and displaying it to the console. **Note that the UI class and associated methods are _Java_ methods and classes and as such the translation of said methods from Lua -> Java & Java -> Lua can be _buggy_ and perform unexpectedly!**  
+hi
