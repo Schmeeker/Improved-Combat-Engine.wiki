@@ -99,6 +99,4 @@ Now you may be scratching your head and scrolling back up, wondering: "Wait, wha
 
 You are right in questioning, because the answer is **we _didn't_**.
 
-As of the time of this writing, the `event()` method of the Character class pushes a single variable to Lua, and the `event()` method of the Script class pushes another variable to Lua. The Character `event()` method calls the Script `event()` method, so in our example, the only Engine variables our `Revolver.lua` script has access to are `me`, which represents the Script itself, and `user`, which is passed by the Character and represents the Character calling the event. 
-
-TODO: I need to add some kind of variable requirement system where an event can require certain variables. Actually, I might make sure the event of an Item object requires a user and target. That makes sense, actually. I'll just add that then.
+As of the time of this writing, the `event()` method of the Item class requires two extra parameters, `Character user` and `Character target`. `target` may not always refer to a Character targeted by something, for example, in the `defend()` event, the `target` refers to the **attacker**, not the **defender**. `user` should always refer to the user of the Item. (Often passed as `this`.)
