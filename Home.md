@@ -101,4 +101,44 @@ You are right in questioning, because the answer is **we _didn't_**.
 
 As of the time of this writing, the `event()` method of the Item class requires two extra parameters, `Character user` and `Character target`. `target` may not always refer to a Character targeted by something, for example, in the `defend()` event, the `target` refers to the **attacker**, not the **defender**. `user` should always refer to the user of the Item. (Often passed as `this`.)
 
-In order to prevent inappropriate usage of `event()` with Items (in-engine), the inherited methods `event(String key)` and `eventObj(String key)` have been marked as `@Deprecated`. Additionally, there will be an error message.
+In order to prevent inappropriate usage of `event()` with Items (in-engine), the inherited methods `event(String key)` and `eventObj(String key)` have been marked as `@Deprecated`. Additionally, there will be an error message with a generic Exception.
+
+## Improved Character Files
+Changed from ACE, Character files are stored as .chr files. (TODO: make Items .itm files)
+
+The formatting is *much* simpler, as shown below:
+
+```
+{
+  "source": "player1.chr",
+  "name": "Billy",
+  "HP": 15,
+  "maxHP": 15,
+  "strength": 2,
+  "agility": 2,
+  "fortitude": 1,
+  "wit": 2,
+  "luck": 0,
+  "primary": {
+    "source": "testWeapon1.wpn",
+    "contents": null,
+    "valid": false,
+    "events": null,
+    "vars": null,
+    "actions": null
+  },
+  "secondary": null,
+  "armour": {
+    "source": null,
+    "contents": null,
+    "valid": false,
+    "events": null,
+    "vars": null,
+    "actions": null
+  },
+  "traits": null,
+  "tags": {}
+  "actions": null,
+}
+```
+
